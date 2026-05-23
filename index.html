@@ -3,337 +3,180 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cotton Precision Nitrogen Management System | VNIT Nagpur</title>
-    <meta name="description" content="ML-Based Leaf Nitrogen Advisory & Rule Engine for Cotton Cultivation in the Vidarbha Region.">
-    <!-- Google Fonts: Outfit (Premium headings), Inter (Highly readable body/data) -->
+    <title>Cotton Leaf Nitrogen Analyzer | Vivek Rajpurohit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Premium Obsidian Glass Background Elements -->
-    <div class="glow-bg glow-1"></div>
-    <div class="glow-bg glow-2"></div>
-
-    <div class="app-container">
-        <!-- Dashboard Header -->
-        <header class="app-header">
-            <div class="header-main">
-                <div class="branding">
-                    <span class="academic-badge">VNIT NAGPUR</span>
-                    <span class="department">Dept. of Chemical Engineering</span>
-                </div>
-                <h1 id="title-main">Cotton Precision Nitrogen Management</h1>
-                <p id="subtitle-main">ML-Based Leaf Analysis & Agronomic Advisory Engine | Vidarbha Region</p>
+    <div class="container">
+        <!-- Main Header -->
+        <header class="header">
+            <div class="logo-area">
+                <span class="badge">VNIT Nagpur</span>
+                <span class="researcher">Researcher: Vivek Rajpurohit</span>
             </div>
-            <div class="header-controls">
-                <!-- English / मराठी Switcher Toggle -->
-                <div class="language-toggle">
-                    <button id="lang-en" class="lang-btn active">English</button>
-                    <button id="lang-mr" class="lang-btn">मराठी</button>
-                </div>
+            <h1 id="title-main">Cotton Leaf Nitrogen Analyzer</h1>
+            <p id="subtitle-main">Digital Chlorophyll SPAD Estimation & Nitrogen Fertilizer Prescription System</p>
+            
+            <div class="lang-switcher">
+                <button id="lang-en" class="btn-lang active">English</button>
+                <button id="lang-mr" class="btn-lang">मराठी</button>
             </div>
         </header>
 
-        <!-- Project Quick Overview (Academic & Interview Ready) -->
-        <section class="overview-banner">
-            <div class="banner-icon">🌱</div>
-            <div class="banner-text">
-                <h3 id="banner-title">Scientific Advisory System</h3>
-                <p id="banner-desc">This system estimates leaf chlorophyll density and nitrogen status using a calibrated RGB-to-SPAD algorithm from digital cotton leaf photos. It combines crop stage and history to calculate the precise split-nitrogen requirement, preventing soil degradation and fertilizer waste.</p>
-            </div>
-        </section>
-
-        <!-- Main Dashboard Grid Layout -->
-        <main class="dashboard-grid">
-            
-            <!-- LEFT COLUMN: Diagnostic Inputs & Leaf Scanner -->
-            <section class="card diagnostic-panel">
-                <div class="card-header">
-                    <div class="step-num">1</div>
-                    <h2 id="sec-input-title">Crop Diagnostic Analyzer</h2>
+        <main class="main-content">
+            <!-- Left Side: Inputs -->
+            <div class="panel input-panel">
+                <h2 id="sec-input-title">1. Crop Input Parameters</h2>
+                
+                <!-- File Upload -->
+                <div class="form-group">
+                    <label id="lbl-leaf-image" class="form-label">Upload Cotton Leaf Image</label>
+                    <input type="file" id="file-input" accept="image/*">
                 </div>
 
-                <!-- Step 1A: Leaf Image Input -->
+                <!-- Test Sample buttons -->
                 <div class="form-group">
-                    <label id="lbl-leaf-image" class="group-label">Upload or Scan Cotton Leaf Image</label>
-                    <p id="desc-leaf-image" class="input-desc">Take a clear photo of a single, fully matured middle-branch cotton leaf in natural diffuse daylight.</p>
-                    
-                    <div class="upload-dropzone" id="dropzone">
-                        <input type="file" id="file-input" accept="image/*" class="file-hidden">
-                        <div class="dropzone-prompt" id="dropzone-prompt">
-                            <span class="upload-icon">📸</span>
-                            <p class="main-prompt" id="prompt-upload">Drag & drop photo here or <strong>browse</strong></p>
-                            <p class="sub-prompt" id="prompt-formats">Supports JPG, PNG, WEBP</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick Testing Sample Gallery -->
-                <div class="form-group">
-                    <label id="lbl-gallery" class="group-label">Or Pick a Standard Leaf Sample to Test</label>
-                    <div class="sample-gallery">
-                        <button class="sample-btn" data-type="deficient" id="btn-sample-def">
-                            <div class="sample-color color-def"></div>
-                            <span class="sample-name" id="name-sample-def">Deficient (Low N)</span>
+                    <label id="lbl-gallery" class="form-label">Or Pick a Standard Leaf Sample to Test</label>
+                    <div class="sample-row">
+                        <button class="btn-sample" data-type="deficient" id="btn-sample-def">
+                            <span class="dot deficient"></span>
+                            <span id="name-sample-def">Deficient (Low N)</span>
                         </button>
-                        <button class="sample-btn" data-type="optimal" id="btn-sample-opt">
-                            <div class="sample-color color-opt"></div>
-                            <span class="sample-name" id="name-sample-opt">Healthy (Optimal N)</span>
+                        <button class="btn-sample" data-type="optimal" id="btn-sample-opt">
+                            <span class="dot optimal"></span>
+                            <span id="name-sample-opt">Healthy (Optimal N)</span>
                         </button>
-                        <button class="sample-btn" data-type="surplus" id="btn-sample-sur">
-                            <div class="sample-color color-sur"></div>
-                            <span class="sample-name" id="name-sample-sur">Saturated (High N)</span>
+                        <button class="btn-sample" data-type="surplus" id="btn-sample-sur">
+                            <span class="dot surplus"></span>
+                            <span id="name-sample-sur">Saturated (High N)</span>
                         </button>
                     </div>
                 </div>
 
-                <hr class="card-divider">
-
-                <!-- Step 1B: History Inputs -->
-                <div class="form-group">
-                    <div class="dual-inputs">
-                        <div class="input-item">
-                            <label for="input-crop-age" id="lbl-crop-age" class="group-label">Crop Age (Days Sown)</label>
-                            <div class="input-wrapper">
-                                <input type="number" id="input-crop-age" value="45" min="1" max="180">
-                                <span class="input-unit" id="unit-days">Days</span>
-                            </div>
-                        </div>
-                        <div class="input-item">
-                            <label for="input-urea-applied" id="lbl-urea" class="group-label">Historical Urea Applied</label>
-                            <div class="input-wrapper">
-                                <input type="number" id="input-urea-applied" value="40" min="0" max="500">
-                                <span class="input-unit" id="unit-kg">kg/ha</span>
-                            </div>
-                        </div>
+                <!-- Numerical inputs -->
+                <div class="form-group dual-row">
+                    <div class="input-col">
+                        <label for="input-crop-age" id="lbl-crop-age" class="form-label">Crop Age (Days)</label>
+                        <input type="number" id="input-crop-age" value="45" min="1" max="180">
+                    </div>
+                    <div class="input-col">
+                        <label for="input-urea-applied" id="lbl-urea" class="form-label">Cumulative Urea Applied (kg/ha)</label>
+                        <input type="number" id="input-urea-applied" value="40" min="0" max="500">
                     </div>
                 </div>
 
-                <!-- Analyze Submit Button -->
                 <button class="btn btn-primary" id="btn-analyze">
-                    <span class="btn-text" id="btn-text-analyze">Calculate Prescriptions</span>
-                    <span class="btn-icon">⚡</span>
+                    <span id="btn-text-analyze">Calculate Prescription</span>
                 </button>
-            </section>
+            </div>
 
-            <!-- MIDDLE COLUMN: Visual Scanning & Neural Network Visualizer -->
-            <section class="card scanning-panel">
-                <div class="card-header">
-                    <div class="step-num">2</div>
-                    <h2 id="sec-scan-title">Digital Leaf Scan & Pixel Parser</h2>
-                </div>
-
-                <div class="canvas-container">
-                    <!-- Hidden input canvas for calculations -->
+            <!-- Middle Side: Image Preview & Pixel Data -->
+            <div class="panel preview-panel">
+                <h2 id="sec-scan-title">2. Image Scan & Color Analysis</h2>
+                
+                <div class="image-box">
+                    <canvas id="view-canvas"></canvas>
                     <canvas id="calc-canvas" style="display:none;"></canvas>
-                    
-                    <!-- Viewport Canvas for display & scanning animations -->
-                    <div class="view-canvas-wrapper">
-                        <div class="laser-scanner" id="laser"></div>
-                        <canvas id="view-canvas"></canvas>
-                        
-                        <!-- Initial Placeholder display -->
-                        <div class="canvas-placeholder" id="placeholder">
-                            <span class="placeholder-icon">🍃</span>
-                            <p id="placeholder-text">Upload a leaf photo or pick a sample to view pixel analysis</p>
-                        </div>
+                    <div id="placeholder" class="placeholder">
+                        <p id="placeholder-text">Please upload an image or select a test leaf above</p>
                     </div>
                 </div>
 
-                <!-- RGB Real-time Metrics Card -->
-                <div class="rgb-card shadow-sm">
+                <div class="color-details">
                     <h3 id="rgb-card-title">Average Digital Color Density</h3>
-                    <div class="rgb-grid">
-                        <div class="rgb-bar-group r-group">
-                            <div class="rgb-labels">
-                                <span>Red (R)</span>
-                                <span id="val-r">0</span>
-                            </div>
-                            <div class="progress-container">
-                                <div class="progress-bar" id="bar-r" style="width: 0%;"></div>
-                            </div>
-                        </div>
-                        <div class="rgb-bar-group g-group">
-                            <div class="rgb-labels">
-                                <span>Green (G)</span>
-                                <span id="val-g">0</span>
-                            </div>
-                            <div class="progress-container">
-                                <div class="progress-bar" id="bar-g" style="width: 0%;"></div>
-                            </div>
-                        </div>
-                        <div class="rgb-bar-group b-group">
-                            <div class="rgb-labels">
-                                <span>Blue (B)</span>
-                                <span id="val-b">0</span>
-                            </div>
-                            <div class="progress-container">
-                                <div class="progress-bar" id="bar-b" style="width: 0%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ratio-box">
-                        <span id="lbl-ratio">Green to Red Ratio (G/R Ratio):</span>
-                        <strong id="val-ratio">0.00</strong>
-                    </div>
+                    <table class="data-table">
+                        <tr>
+                            <td>Red (R)</td>
+                            <td id="val-r" class="numeric-val">--</td>
+                        </tr>
+                        <tr>
+                            <td>Green (G)</td>
+                            <td id="val-g" class="numeric-val">--</td>
+                        </tr>
+                        <tr>
+                            <td>Blue (B)</td>
+                            <td id="val-b" class="numeric-val">--</td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td id="lbl-ratio">Green to Red Ratio (G/R)</td>
+                            <td id="val-ratio" class="numeric-val">--</td>
+                        </tr>
+                    </table>
                 </div>
-            </section>
+            </div>
 
-            <!-- RIGHT COLUMN: Scientific Report & Fertilizer Prescription -->
-            <section class="card report-panel">
-                <div class="card-header">
-                    <div class="step-num">3</div>
-                    <h2 id="sec-report-title">Scientific Advisory & Insights</h2>
+            <!-- Right Side: Scientific Outputs -->
+            <div class="panel output-panel">
+                <h2 id="sec-report-title">3. Scientific Report & Prescription</h2>
+                
+                <div class="status-box">
+                    <span id="lbl-gauge-txt" class="status-label">Health Status:</span>
+                    <strong id="status-badge" class="status-text">Awaiting Data</strong>
                 </div>
 
-                <!-- Circular Gauge & Main Metrics -->
-                <div class="metrics-grid">
-                    <!-- Gauge Container -->
-                    <div class="radial-gauge-box">
-                        <div class="gauge-svg-wrapper">
-                            <svg class="gauge-svg" viewBox="0 0 100 100">
-                                <circle class="gauge-bg-circle" cx="50" cy="50" r="45"></circle>
-                                <circle class="gauge-fill-circle" id="gauge-fill" cx="50" cy="50" r="45" stroke-dasharray="282.7" stroke-dashoffset="282.7"></circle>
-                            </svg>
-                            <div class="gauge-labels-inner">
-                                <span id="lbl-gauge-num">0.0%</span>
-                                <small id="lbl-gauge-txt">Nitrogen</small>
-                            </div>
-                        </div>
-                        <div class="status-badge" id="status-badge">Awaiting Data</div>
-                    </div>
+                <table class="data-table">
+                    <tr>
+                        <td id="lbl-spad">Estimated SPAD Index</td>
+                        <td id="val-spad" class="numeric-val">--</td>
+                    </tr>
+                    <tr>
+                        <td id="lbl-chlorophyll">Chlorophyll Density</td>
+                        <td id="val-chlorophyll" class="numeric-val">--</td>
+                    </tr>
+                    <tr>
+                        <td id="lbl-nitrogen">Leaf Nitrogen Content</td>
+                        <td id="val-nitrogen" class="numeric-val">--</td>
+                    </tr>
+                </table>
 
-                    <!-- Numeric Parameters -->
-                    <div class="parameters-list">
-                        <div class="param-card">
-                            <span class="param-lbl" id="lbl-spad">Estimated SPAD Index</span>
-                            <strong class="param-val" id="val-spad">--</strong>
-                        </div>
-                        <div class="param-card">
-                            <span class="param-lbl" id="lbl-chlorophyll">Chlorophyll Density</span>
-                            <strong class="param-val" id="val-chlorophyll">-- <small class="unit">&mu;g/cm&sup2;</small></strong>
-                        </div>
-                        <div class="param-card">
-                            <span class="param-lbl" id="lbl-nitrogen">Leaf Nitrogen Content</span>
-                            <strong class="param-val" id="val-nitrogen">-- <small class="unit">%</small></strong>
-                        </div>
-                    </div>
-                </div>
-
-                <hr class="card-divider">
-
-                <!-- Fertilizer Prescription Card -->
-                <div class="prescription-box shadow-sm" id="prescription-box">
+                <div class="prescription-box">
                     <h3 id="rx-title">🌿 Fertilizer Prescription</h3>
                     
-                    <div class="rx-amount-container">
-                        <div class="rx-amount-card">
-                            <span id="rx-sub-lbl-n">Active Nitrogen (N)</span>
-                            <strong id="val-rx-n">-- <small>kg/ha</small></strong>
+                    <div class="prescription-values">
+                        <div class="rx-card">
+                            <span id="rx-sub-lbl-n">Active Nitrogen Required</span>
+                            <strong id="val-rx-n">-- kg/ha</strong>
                         </div>
-                        <div class="rx-amount-card highlight-card">
+                        <div class="rx-card highlight">
                             <span id="rx-sub-lbl-urea">Urea Needed</span>
-                            <strong id="val-rx-urea-ha">-- <small>kg/ha</small></strong>
-                            <p class="sub-unit-converted" id="val-rx-urea-acre">-- kg/acre</p>
+                            <strong id="val-rx-urea-ha">-- kg/ha</strong>
+                            <span id="val-rx-urea-acre" class="converted-val">-- kg/acre</span>
                         </div>
                     </div>
-
-                    <div class="rx-guidance" id="rx-guidance">
-                        Calculate prescriptions to generate field-specific fertilization instructions based on your plant's real nutritional status.
+                    
+                    <div id="rx-guidance" class="rx-guidance">
+                        Prescription guidelines will appear here after calculation.
                     </div>
                 </div>
 
-                <!-- Sustainable Impact Cards (Excellent for Interviews) -->
+                <!-- Sustainable savings -->
                 <div class="impact-section">
-                    <h3 id="sec-impact-title-card">Sustainable & Financial Impact</h3>
-                    <div class="impact-grid">
-                        <div class="impact-card">
-                            <span class="impact-icon">💰</span>
-                            <div class="impact-info">
-                                <span class="impact-lbl" id="lbl-impact-cost">Fertilizer Cost Saved</span>
-                                <strong class="impact-val" id="val-impact-cost">₹0 / acre</strong>
-                            </div>
-                        </div>
-                        <div class="impact-card">
-                            <span class="impact-icon">🌍</span>
-                            <div class="impact-info">
-                                <span class="impact-lbl" id="lbl-impact-soil">Soil Health Preservation</span>
-                                <strong class="impact-val" id="val-impact-soil">0% Improvement</strong>
-                            </div>
-                        </div>
-                    </div>
+                    <h3 id="sec-impact-title-card">Environmental & Financial Impact</h3>
+                    <table class="data-table">
+                        <tr>
+                            <td id="lbl-impact-cost">Fertilizer Cost Saved</td>
+                            <td id="val-impact-cost" class="numeric-val">--</td>
+                        </tr>
+                        <tr>
+                            <td id="lbl-impact-soil">Soil Health Preservation</td>
+                            <td id="val-impact-soil" class="numeric-val">--</td>
+                        </tr>
+                    </table>
                 </div>
 
-                <!-- Download/Print Advisory Card -->
-                <button class="btn btn-secondary btn-full" id="btn-download" disabled>
-                    <span class="btn-icon">💾</span>
-                    <span id="btn-text-download">Download Farmer Advisory PDF</span>
+                <button class="btn btn-secondary" id="btn-download" disabled>
+                    <span id="btn-text-download">Print Advisory Report</span>
                 </button>
-            </section>
+            </div>
         </main>
 
-        <!-- Academic & Technical Details Footer (Crucial for Interviews) -->
-        <footer class="app-footer">
-            <div class="footer-links">
-                <a href="#math-modal-trigger" id="lnk-math">Mathematical Formulas</a> &middot; 
-                <a href="https://github.com/Vivek12042/precision-agriculture-" target="_blank" id="lnk-github">GitHub Repository</a>
-            </div>
-            <p id="footer-credits">&copy; 2026 Department of Chemical Engineering, Visvesvaraya National Institute of Technology, Nagpur (VNIT). Submitted to Dr. Sachin Mandavgane.</p>
+        <footer class="footer">
+            <p>&copy; 2026 Department of Chemical Engineering, VNIT Nagpur. Research and development by Vivek Rajpurohit.</p>
         </footer>
     </div>
-
-    <!-- Math Modal (Sleek modal explaining the math) -->
-    <div id="math-modal" class="modal-backdrop">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h2>Scientific Equations & Reference Matrix</h2>
-                <button class="modal-close" id="btn-modal-close">&times;</button>
-            </div>
-            <div class="modal-body">
-                <h3>1. Green-to-Red Pixel Intensity Ratio</h3>
-                <p>The digital leaf photograph is parsed pixel-by-pixel. To normalize for lighting and capture variance, the algorithm extracts average RGB channels and uses the greenness ratio:</p>
-                <div class="math-block">
-                    $$\text{G/R Ratio} = \frac{\text{Average Green Channel (G)}}{\text{Average Red Channel (R)}}$$
-                </div>
-
-                <h3>2. SPAD Index Estimation</h3>
-                <p>Calibrated against standard Soil Plant Analysis Development (SPAD) chlorophyll meters for cotton leaves:</p>
-                <div class="math-block">
-                    $$\text{SPAD} = 15 + (18 \times \text{G/R Ratio}) \quad [\text{Clamped between } 25.0 \text{ and } 60.0]$$
-                </div>
-
-                <h3>3. Chlorophyll Density</h3>
-                <p>Calculates the physical chlorophyll mass per leaf surface area (${\mu}\text{g/cm}^2$):</p>
-                <div class="math-block">
-                    $$\text{Chlorophyll Density} = 10^{\text{SPAD}^{0.265}} \times 0.0894\ \mu\text{g/cm}^2$$
-                </div>
-
-                <h3>4. Nitrogen Content Estimation</h3>
-                <p>Leaf Nitrogen percentage is derived as a function of the SPAD Index:</p>
-                <div class="math-block">
-                    $$\text{Nitrogen } (\%) = 0.065 \times \text{SPAD} + 0.6\%$$
-                </div>
-
-                <h3>5. Split Dose Nitrogen Deficit Rule Matrix</h3>
-                <ul>
-                    <li><strong>SURPLUS State ($\ge 4.0\%$ N):</strong> No Nitrogen fertilizer is required. Applying more leads to toxicity, lodging, and pest attraction.</li>
-                    <li><strong>OPTIMAL State ($3.5\%$ to $4.0\%$ N):</strong> Crop is healthy and well-nourished. Keep current schedule.</li>
-                    <li><strong>DEFICIENT State ($< 3.5\%$ N):</strong> Nitrogen starvation. Fertilizer required:
-                        $$\text{Nitrogen Deficit } (\%) = 4.0\% - \text{Current N } (\%)$$
-                        $$\text{Active Nitrogen Required} = \text{Nitrogen Deficit} \times 100\ \text{kg N/ha}$$
-                        $$\text{Urea Required} = \frac{\text{Active N Required}}{0.46} \quad [\text{since Urea is } 46\% \text{ Nitrogen}]$$
-                    </li>
-                </ul>
-
-                <h3>6. Safety Wait Overrides</h3>
-                <p>If Nitrogen % is low, but Urea was applied less than 12 days ago, the system blocks application to allow soil nitrification and absorption, preventing nitrate contamination of groundwater.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Script imports -->
-    <script src="app.js"></script>
 </body>
+<script src="app.js"></script>
 </html>
